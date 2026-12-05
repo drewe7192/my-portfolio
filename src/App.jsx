@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "motion/react";
 import upliftImg from './assets/UpLift_Comp.png';
 import permitPulseImg from './assets/permitPulse_Comp.png';
