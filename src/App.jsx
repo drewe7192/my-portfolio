@@ -1,5 +1,10 @@
 import React from "react";
 import { motion } from "motion/react";
+import upliftImg from './assets/UpLift_Comp.png';
+import permitPulseImg from './assets/permitPulse_Comp.png';
+import hotSeatImg from './assets/hotseat_Comp.png';
+// import your third image the same way
+
 
 // ─── Content Data (Replaces Airo's virtual:content) ──────────────────────────
 
@@ -38,7 +43,7 @@ const home = {
         name: "UpLift",
         description:
           "Deterministic-first code migration engine combining Roslyn syntax analysis with LLMs to modernize legacy repositories.",
-        heroImage: "src/assets/UpLift_Comp.png",
+        heroImage: upliftImg,
         stack: ["C#", ".NET", "Roslyn", "Python"],
       },
       {
@@ -47,7 +52,7 @@ const home = {
         name: "Permit Pulse",
         description:
           "Automated building permit ingestion and LLM-powered unstructured description parsing for residential trade services.",
-        heroImage: "src/assets/permitPulse_Comp.png",
+        heroImage: permitPulseImg,
         stack: ["Python", "SQL", "Cloud Functions"],
       },
       {
@@ -56,7 +61,7 @@ const home = {
         name: "HotSeat Live",
         description:
           "Real-time 1v1 video speed dating built natively for iOS with synchronized countdown timers and zero swiping.",
-        heroImage: "src/assets/hotseat_comp.png",
+        heroImage: hotSeatImg,
         stack: ["Swift", "SwiftUI", "Firebase", "100ms SDK"],
       },
     ],
