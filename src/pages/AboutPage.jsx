@@ -143,7 +143,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <p className="text-3xl font-semibold text-[hsl(var(--foreground))] tracking-tight">
-                    400k+
+                    1Mil+
                   </p>
                   <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1">
                     Impacted Users
@@ -152,7 +152,7 @@ export default function AboutPage() {
               </div>
 
               <Link
-                to="/#contact"
+                to="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[hsl(var(--primary))] text-white text-sm font-medium hover:opacity-90 transition-opacity"
               >
                 Work with me

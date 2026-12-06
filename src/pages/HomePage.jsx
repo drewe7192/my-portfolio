@@ -136,7 +136,7 @@ export default function HomePage() {
             className="mt-8 flex items-center justify-center gap-3 flex-wrap"
           >
             <a
-              href="#projects"
+              href="/projects"
               className="px-5 py-2.5 rounded-full bg-[hsl(var(--primary))] text-white text-sm font-medium hover:opacity-90 transition-opacity"
             >
               {home.hero.ctaLabel}
