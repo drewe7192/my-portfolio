@@ -39,7 +39,7 @@ export default function App() {
 
             <nav className="flex items-center gap-8 text-xs font-normal text-[#1d1d1f]/80">
               <Link
-                to="/projects"
+                to="/#projects"
                 className="hover:text-[#1d1d1f] transition-colors"
               >
                 Work
@@ -111,7 +111,7 @@ export default function App() {
 
             <nav className="flex items-center gap-8">
               <Link
-                to="/projects"
+                to="/#projects"
                 className="hover:text-[hsl(var(--foreground))] transition-colors"
               >
                 Work
