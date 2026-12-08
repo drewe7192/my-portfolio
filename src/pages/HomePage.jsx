@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
 import upliftImg from "../assets/UpLift_Comp.png";
-import permitPulseImg from "../assets/permitPulse_Comp.png";
+import permitPlusImg from "../assets/permitPulse_Comp.png";
 import hotSeatImg from "../assets/hotseat_Comp.png";
 
 // ─── Content Data ────────────────────────────────────────────────────────────
@@ -46,12 +46,12 @@ const home = {
         stack: ["C#", ".NET", "Roslyn", "Python"],
       },
       {
-        id: "permit-pulse",
+        id: "permit-plus",
         size: "standard",
-        name: "Permit Pulse",
+        name: "Permit Plus",
         description:
           "Automated building permit ingestion and LLM-powered unstructured description parsing for residential trade services.",
-        heroImage: permitPulseImg,
+        heroImage: permitPlusImg,
         stack: ["Python", "SQL", "Cloud Functions"],
       },
       {
@@ -77,6 +77,16 @@ const home = {
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
+const popUp = {
+  hidden: { opacity: 0, y: 24, scale: 0.98 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
 };
 
 const staggerContainer = {
@@ -272,17 +282,43 @@ export default function HomePage() {
             ))}
           </motion.div>
           {/* ── Divider ──────────────────────────────────────────────────────── */}
+          <div className="h-px bg-[hsl(var(--border))] max-w-7xl mx-auto" />
+
           {/* ── CTA ──────────────────────────────────────────────────────────── */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            {home.cta.heading}
-            {home.cta.subtext}
-            {home.cta.buttonLabel}
-          </motion.div>
+          <section className="py-28 bg-white text-center px-6">
+            <div className="max-w-3xl mx-auto">
+              <motion.div
+                variants={popUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+              >
+                <h2 className="text-4xl font-semibold text-[hsl(var(--foreground))] tracking-tight mb-4">
+                  {home.cta.heading}
+                </h2>
+                <p className="text-base text-[hsl(var(--muted-foreground))] mb-8 font-light">
+                  {home.cta.subtext}
+                </p>
+                <a
+                  href="mailto:drewe7192@gmail.com"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0071e3] text-white text-sm font-medium hover:opacity-90 transition-opacity"
+                >
+                  <span>{home.cta.buttonLabel}</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </motion.div>
+            </div>
+          </section>
         </div>
       </section>
     </main>
