@@ -48,6 +48,43 @@ const about = {
       },
     ],
   },
+  GithubOpenSourceProject: {
+    heading: "Github Open Source Contributions",
+    items: [
+      {
+        id: "contibution-1",
+        role: "Swashbuckle.AspNetCore",
+        company: ".Net OpenAPI Library",
+        period: "Dec 2026",
+        description:
+          "Implemented configurable dictionary schema generation for enum and [Flags] keys across both System.Text.Json and Newtonsoft.Json data contract resolvers; updated SchemaGeneratorOptions deep-copy and public API surface contracts to emit standard additionalProperties maps for downstream API client generation, validated with xUnit test suites.",
+      },
+      {
+        id: "contibution-2",
+        role: "NSwag",
+        company: ".NET OpenAPI/Swagger toolchain",
+        period: "Dec 2026",
+        description:
+          "Resolved an out-of-the-box ReDoc UI crash (import.meta module syntax error) across ASP.NET Core and OWIN middleware by pinning embedded CDN script templates to ReDoc v2; added TestServer/xUnit middleware integration tests validating rendered HTML output.",
+      },
+      {
+        id: "contibution-3",
+        role: "MudBlazor",
+        company: ".NET UI library",
+        period: "Nov 2026",
+        description:
+          "Designed and implemented native folder upload (webkitdirectory) with relative path tracking for MudFileUpload; built an async JS-interop data pipeline to work around ASP.NET Core IBrowserFile constraints; wrote bUnit/NSubstitute integration test suites",
+      },
+      {
+        id: "contibution-4",
+        role: "GitHub CLI",
+        company: "cli/cli",
+        period: "Oct 2026",
+        description:
+          "Designed and built both a global audit workflow visualization module for 100,000+ PwC auditors and a web-based release approval platform that automated manual code sign-offs and reduced turnaround time for engineering managers.",
+      },
+    ],
+  },
   stack: {
     heading: "Stack",
     categories: [
@@ -127,7 +164,7 @@ export default function AboutPage() {
               <div className="flex gap-10 mb-10">
                 <div>
                   <p className="text-3xl font-semibold text-[hsl(var(--foreground))] tracking-tight">
-                    8+
+                    9+
                   </p>
                   <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1">
                     Years experience
@@ -236,6 +273,52 @@ export default function AboutPage() {
       </section>
 
       <div className="h-px bg-[hsl(var(--border))] max-w-7xl mx-auto" />
+
+      {/* ── Github Open Source Contributions ───────────────────────────────────────────────────── */}
+      <section className="py-24 px-6">
+        <div className="max-w-7xl mx-auto">
+          <motion.p
+            variants={popUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="text-xs font-medium text-[hsl(var(--muted-foreground))] tracking-widest uppercase mb-12"
+          >
+            {about.GithubOpenSourceProject.heading}
+          </motion.p>
+
+          <div className="space-y-10">
+            {about.GithubOpenSourceProject.items.map((item) => (
+              <motion.div
+                key={item.id}
+                variants={popUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                className="border-t border-[hsl(var(--border))] pt-8 grid grid-cols-1 md:grid-cols-3 gap-4"
+              >
+                <div className="text-xs font-medium text-[#86868b] uppercase tracking-wider pt-1">
+                  {item.period}
+                </div>
+                <div className="md:col-span-2">
+                  <h2 className="text-lg font-semibold tracking-tight text-[hsl(var(--foreground))]">
+                    {item.role}
+                  </h2>
+                  <p className="text-sm font-medium text-[hsl(var(--primary))] mb-3">
+                    {item.company}
+                  </p>
+                  <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed max-w-2xl">
+                    {item.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="h-px bg-[hsl(var(--border))] max-w-7xl mx-auto" />
+
 
       {/* ── Categorized Stack Grid ───────────────────────────────────────── */}
       <section className="py-24 px-6">
