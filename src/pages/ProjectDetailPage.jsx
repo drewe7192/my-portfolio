@@ -306,6 +306,56 @@ export default function ProjectDetailPage() {
         </>
       )}
 
+            {/* ── Overview Section (Description, Role & Year) ────────────────── */}
+      <div className="h-px bg-[hsl(var(--border))]" />
+      <section className="py-20 bg-white px-6">
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+          className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-start"
+        >
+          {/* Left Metadata Column (Role, Year, Stack) */}
+          <motion.div variants={fadeUp} className="md:col-span-4 space-y-6">
+            <div>
+              <p className="text-[11px] font-medium text-[hsl(var(--muted-foreground))] uppercase tracking-widest mb-1">
+                Role
+              </p>
+              <p className="text-sm font-medium text-[hsl(var(--foreground))]">
+                {project.role}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-medium text-[hsl(var(--muted-foreground))] uppercase tracking-widest mb-1">
+                Timeline
+              </p>
+              <p className="text-sm font-medium text-[hsl(var(--foreground))]">
+                {project.year}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-medium text-[hsl(var(--muted-foreground))] uppercase tracking-widest mb-1">
+                Deliverables
+              </p>
+              <p className="text-sm font-medium text-[hsl(var(--foreground))]">
+                {project.category}
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Right Narrative Column (Full Description) */}
+          <motion.div variants={fadeUp} className="md:col-span-8">
+            <p className="text-xs font-medium text-[hsl(var(--primary))] uppercase tracking-widest mb-3">
+              Overview
+            </p>
+            <p className="text-xl md:text-2xl font-normal text-[hsl(var(--foreground))] leading-relaxed tracking-tight">
+              {project.description}
+            </p>
+          </motion.div>
+        </motion.div>
+      </section>
+
       {/* ── Alternating Feature Rows ───────────────────────────────────── */}
       {project.features?.map((feat, idx) => (
         <FeatureRow
