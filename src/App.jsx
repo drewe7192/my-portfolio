@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import ProjectsPage from './pages/ProjectsPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -39,7 +41,7 @@ export default function App() {
 
             <nav className="flex items-center gap-8 text-xs font-normal text-[#1d1d1f]/80">
               <Link
-                to="/#projects"
+                to="/projects"
                 className="hover:text-[#1d1d1f] transition-colors"
               >
                 Work
@@ -66,6 +68,8 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
           </Routes>
         </div>
 
@@ -111,7 +115,7 @@ export default function App() {
 
             <nav className="flex items-center gap-8">
               <Link
-                to="/#projects"
+                to="/projects"
                 className="hover:text-[hsl(var(--foreground))] transition-colors"
               >
                 Work

@@ -12,7 +12,7 @@ const home = {
     subtitle: "// Senior Software Engineer",
     name: "Drew Sutherland.",
     descriptor:
-      "8+ years building distributed backend systems, financial infrastructure, and native iOS applications from zero to one.",
+      "8+ years building distributed backend systems, financial infrastructure, and native iOS applications from idea to App Store.",
     ctaLabel: "View My Work",
   },
   skills: {
@@ -21,7 +21,7 @@ const home = {
       "C#",
       ".NET",
       "Python",
-      "SwiftUI",
+      "Swift",
       "React",
       "Vue.js",
       "TypeScript",
@@ -146,7 +146,7 @@ export default function HomePage() {
             className="mt-8 flex items-center justify-center gap-3 flex-wrap"
           >
             <a
-              href="/#projects"
+              href="/projects"
               className="px-5 py-2.5 rounded-full bg-[hsl(var(--primary))] text-white text-sm font-medium hover:opacity-90 transition-opacity"
             >
               {home.hero.ctaLabel}

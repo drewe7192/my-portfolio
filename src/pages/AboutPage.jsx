@@ -164,7 +164,7 @@ export default function AboutPage() {
               <div className="flex gap-10 mb-10">
                 <div>
                   <p className="text-3xl font-semibold text-[hsl(var(--foreground))] tracking-tight">
-                    9+
+                    8+
                   </p>
                   <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1">
                     Years experience
