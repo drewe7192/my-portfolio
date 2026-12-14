@@ -93,20 +93,7 @@ function StatCard({ value, label }) {
 
 // ─── Feature row ────────────────────────────────────────────────────────────
 
-function FeatureRow({ eyebrow, heading, body, reverse = false, dark = false }) {
-  const codeLines = [
-    "// initializing pipeline",
-    "const node = await cluster.spawn({",
-    '  region: "us-east-1",',
-    "  replicas: 3,",
-    "  autoscale: true,",
-    "});",
-    "",
-    'node.on("event", async (e) => {',
-    "  await router.dispatch(e);",
-    "  metrics.record(e.latency);",
-    "});",
-  ];
+function FeatureRow({ eyebrow, heading, codeLines = [], body, reverse = false, dark = false }) {
 
   return (
     <section
@@ -363,6 +350,7 @@ export default function ProjectDetailPage() {
           eyebrow={feat.eyebrow}
           heading={feat.heading}
           body={feat.body}
+          codeLines={feat.codeLines}
           reverse={idx % 2 === 1}
           dark={idx % 2 === 1}
         />
